@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="sl" class="dark">
+<html lang="sl">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,25 +9,18 @@
   <link href="https://googleapis.com" rel="stylesheet">
   <style>
     :root {
-      --bg-main: #090d0b;
-      --bg-card: #101714;
-      --bg-card-hover: #141e19;
-      --border-color: #1e2e26;
+      --bg-main: #080c0a;
+      --bg-card: #0f1613;
+      --bg-card-hover: #131d18;
+      --border-color: #1c2c24;
       --text-main: #f1f5f3;
-      --text-muted: #94a39b;
-      --green-50: oklch(97.5% 0.02 145);
+      --text-muted: #93a39b;
       --green-400: oklch(78% 0.20 145);
       --green-500: oklch(70% 0.22 145);
       --green-600: oklch(58% 0.20 145);
-      --green-700: oklch(48% 0.17 145);
-      --green-900: oklch(26% 0.09 145);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     html {
       scroll-behavior: smooth;
@@ -38,16 +31,15 @@
     }
 
     body {
-      background-image: radial-gradient(circle at 50% 0%, rgba(22, 163, 74, 0.12), transparent 55%);
+      background-image: radial-gradient(circle at 50% 0%, rgba(22, 163, 74, 0.14), transparent 55%);
       min-height: 100vh;
     }
 
-    /* Navigacija */
     header {
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(9, 13, 11, 0.85);
+      background: rgba(8, 12, 10, 0.88);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border-color);
     }
@@ -62,19 +54,14 @@
     }
 
     .brand {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
       font-family: 'Bebas Neue', Impact, sans-serif;
-      font-size: 1.75rem;
+      font-size: 1.85rem;
       letter-spacing: 0.06em;
       color: var(--text-main);
       text-decoration: none;
     }
 
-    .brand span {
-      color: var(--green-500);
-    }
+    .brand span { color: var(--green-500); }
 
     .nav-links {
       display: flex;
@@ -85,17 +72,13 @@
     .nav-links a {
       color: var(--text-muted);
       text-decoration: none;
-      font-weight: 500;
+      font-weight: 600;
       font-size: 0.95rem;
       transition: color 0.2s;
     }
 
-    .nav-links a:hover,
-    .nav-links a.active {
-      color: var(--green-400);
-    }
+    .nav-links a:hover, .nav-links a.active { color: var(--green-400); }
 
-    /* Glavni del */
     main {
       max-width: 72rem;
       margin: 0 auto;
@@ -109,7 +92,7 @@
 
     .badge-top {
       display: inline-block;
-      padding: 0.25rem 0.85rem;
+      padding: 0.25rem 0.9rem;
       border-radius: 9999px;
       background: rgba(34, 197, 94, 0.12);
       border: 1px solid rgba(34, 197, 94, 0.35);
@@ -123,7 +106,7 @@
 
     h1 {
       font-family: 'Bebas Neue', Impact, sans-serif;
-      font-size: clamp(2.75rem, 6vw, 4.5rem);
+      font-size: clamp(2.8rem, 6vw, 4.5rem);
       letter-spacing: 0.04em;
       line-height: 1.05;
       margin-bottom: 1rem;
@@ -132,15 +115,12 @@
     .hero p {
       color: var(--text-muted);
       max-width: 40rem;
-      margin: 0 auto 1.5rem;
+      margin: 0 auto 1.75rem;
       font-size: 1.05rem;
     }
 
-    .hero p strong {
-      color: var(--green-400);
-    }
+    .hero p strong { color: var(--green-400); }
 
-    /* Hitri zavihki */
     .quick-nav {
       display: flex;
       flex-wrap: wrap;
@@ -150,9 +130,6 @@
     }
 
     .quick-nav a {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
       padding: 0.65rem 1.2rem;
       background: var(--bg-card);
       border: 1px solid var(--border-color);
@@ -170,7 +147,6 @@
       transform: translateY(-2px);
     }
 
-    /* Sekcije */
     section {
       margin-bottom: 4.5rem;
       scroll-margin-top: 5.5rem;
@@ -192,7 +168,7 @@
 
     h2 {
       font-family: 'Bebas Neue', Impact, sans-serif;
-      font-size: 2.35rem;
+      font-size: 2.4rem;
       letter-spacing: 0.04em;
       line-height: 1.1;
     }
@@ -202,7 +178,6 @@
       margin-top: 0.35rem;
     }
 
-    /* Mreža kartic */
     .grid-3 {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -233,16 +208,15 @@
       align-items: center;
       justify-content: space-between;
       margin-bottom: 1rem;
-      gap: 0.5rem;
     }
 
     .rule-num {
       font-family: 'Bebas Neue', Impact, sans-serif;
       font-size: 1.35rem;
-      color: var(--green-500);
-      background: rgba(34, 197, 94, 0.1);
+      color: var(--green-400);
+      background: rgba(34, 197, 94, 0.12);
       border: 1px solid rgba(34, 197, 94, 0.3);
-      padding: 0.1rem 0.6rem;
+      padding: 0.1rem 0.65rem;
       border-radius: 0.4rem;
       letter-spacing: 0.05em;
     }
@@ -250,9 +224,9 @@
     .abbr {
       font-size: 0.75rem;
       font-weight: 700;
-      padding: 0.2rem 0.55rem;
+      padding: 0.2rem 0.6rem;
       border-radius: 0.35rem;
-      background: #18241e;
+      background: #16231c;
       color: var(--green-400);
       border: 1px solid var(--border-color);
     }
@@ -261,10 +235,8 @@
       font-size: 1.25rem;
       font-weight: 700;
       margin-bottom: 0.75rem;
-      color: var(--text-main);
     }
 
-    /* Ropi specifikacije */
     .robbery-stats {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -273,10 +245,10 @@
     }
 
     .stat-box {
-      background: #0b110e;
+      background: #0a100d;
       border: 1px solid var(--border-color);
       border-radius: 0.5rem;
-      padding: 0.6rem 0.75rem;
+      padding: 0.6rem;
       text-align: center;
     }
 
@@ -284,12 +256,11 @@
       font-size: 0.75rem;
       text-transform: uppercase;
       color: var(--text-muted);
-      letter-spacing: 0.05em;
     }
 
     .stat-val {
       font-family: 'Bebas Neue', Impact, sans-serif;
-      font-size: 1.65rem;
+      font-size: 1.7rem;
       color: var(--green-400);
       line-height: 1.1;
     }
@@ -308,16 +279,9 @@
       padding: 0.3rem 0;
     }
 
-    .robbery-details span:first-child {
-      color: var(--text-muted);
-    }
+    .robbery-details span:first-child { color: var(--text-muted); }
+    .robbery-details span:last-child { font-weight: 600; text-align: right; }
 
-    .robbery-details span:last-child {
-      font-weight: 600;
-      text-align: right;
-    }
-
-    /* Seznami v karticah */
     ul.rule-list {
       list-style: none;
       display: flex;
@@ -349,26 +313,28 @@
       font-size: 0.95rem;
     }
 
-    ol.rule-steps li strong {
-      color: var(--green-400);
+    ol.rule-steps li strong { color: var(--green-400); }
+
+    .notice-box {
+      background: rgba(34, 197, 94, 0.08);
+      border: 1px solid rgba(34, 197, 94, 0.3);
+      border-radius: 0.75rem;
+      padding: 1.25rem 1.5rem;
+      margin-top: 1.5rem;
+      color: #d4ddd8;
+      font-size: 0.95rem;
     }
 
-    /* Footer */
     footer {
       border-top: 1px solid var(--border-color);
-      background: #070a08;
+      background: #060907;
       padding: 3rem 1.5rem;
       text-align: center;
     }
 
-    .footer-inner {
-      max-width: 48rem;
-      margin: 0 auto;
-    }
-
     .footer-motto {
       font-family: 'Bebas Neue', Impact, sans-serif;
-      font-size: 1.75rem;
+      font-size: 1.8rem;
       letter-spacing: 0.05em;
       margin-bottom: 0.35rem;
     }
@@ -413,7 +379,6 @@
       <div class="badge-top">Krško RP</div>
       <h1>Pravila strežnika</h1>
       <p>Pred igranjem natančno preberi vsa pravila. <strong>Nepoznavanje pravil ni opravičilo za njihovo kršitev.</strong></p>
-
       <div class="quick-nav">
         <a href="#ropi">🔫 Pravila ropov</a>
         <a href="#roleplay">🎭 Roleplay pravila</a>
@@ -422,15 +387,25 @@
       </div>
     </div>
 
-    <!-- KATEGORIJA 1: ROPI -->
     <section id="ropi">
       <div class="section-header">
         <div class="section-tag">🔫 Kategorija 1</div>
         <h2>Pravila ropov</h2>
       </div>
-
       <div class="grid-3">
         <div class="card">
           <h3>Rop trgovine</h3>
           <div class="robbery-stats">
             <div class="stat-box"><div class="stat-label">Roparji</div><div class="stat-val">4</div></div>
+            <div class="stat-box"><div class="stat-label">Policisti</div><div class="stat-val">6</div></div>
+          </div>
+          <ul class="robbery-details">
+            <li><span>Čelade:</span><span>—</span></li>
+            <li><span>Zunanji:</span><span>Brez zunanjih udeležencev</span></li>
+            <li><span>Talec:</span><span>En talec, največ 3 zahteve</span></li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Rop glavne banke</h3>
+          <div class="robbery-stats">
